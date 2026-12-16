@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOJARAM SUTHAR | Interior Designer & Turnkey Contractor</title>
+    
+    <!-- Google Fonts: Playfair Display (Luxury Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Architectural & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#1C1917',
+                        charcoal: '#292524',
+                        alabaster: '#FAF8F5',
+                        sand: '#F2EDE4',
+                        brass: '#B48A4E',
+                        'brass-dark': '#96703A',
+                        'brass-light': '#D4AF7A',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-alabaster text-espresso font-sans antialiased selection:bg-brass selection:text-white overflow-x-hidden">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-espresso/95 backdrop-blur-md border-b border-stone-800 text-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center space-x-3.5 group">
+                    <label for="custom-logo-upload" title="Click to upload your own logo image" class="cursor-pointer w-12 h-12 rounded-xl bg-espresso border border-brass/70 flex items-center justify-center shadow-lg group-hover:border-brass-light group-hover:scale-105 transition-all duration-300 relative overflow-hidden">
+                        <img id="custom-logo-img" src="" alt="Kojaram Suthar Logo" class="hidden w-full h-full object-contain p-1">
+                        <svg id="default-logo-svg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kojaram Suthar Architectural Roofline Logo">
+                            <!-- Minimalist Modern Architectural Roofline & Open Floorplan -->
+                            <path d="M10 30L32 13L54 30" stroke="#D4AF7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 24V16H23V20" stroke="#B48A4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Interior Pillars & Keyhole / Doorway -->
+                            <path d="M18 30V49H46V30" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M27 49V36H37V49" stroke="#B48A4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Architectural Accent Line -->
+                            <line x1="12" y1="49" x2="52" y2="49" stroke="#D4AF7A" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                        <input type="file" id="custom-logo-upload" accept="image/*" class="hidden">
+                    </label>
+                    <a href="#home">
+                        <span class="block font-serif text-lg sm:text-xl font-bold tracking-wider text-white leading-tight">
+                            KOJARAM SUTHAR
+                        </span>
+                        <span class="block text-[10px] sm:text-xs tracking-[0.18em] text-brass-light uppercase font-medium">
+                            Interior Designer &amp; Turnkey Contractor
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#home" class="text-stone-300 hover:text-brass-light transition-colors">Home</a>
+                    <a href="#about" class="text-stone-300 hover:text-brass-light transition-colors">About Us</a>
+                    <a href="#services" class="text-stone-300 hover:text-brass-light transition-colors">Services</a>
+                    <a href="#portfolio" class="text-stone-300 hover:text-brass-light transition-colors">Sites Done By Us</a>
+                    <a href="#contact" class="text-stone-300 hover:text-brass-light transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center space-x-3">
+                    <a href="tel:+919967978531" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-xl bg-brass hover:bg-brass-dark text-white text-sm font-semibold shadow-md transition-all duration-200">
+                        <i class="fa-solid fa-phone mr-2 text-xs"></i>
+                        <span>Call Now</span>
+                    </a>
+                    
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-3 rounded-xl text-stone-300 hover:text-white hover:bg-charcoal focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-espresso border-t border-stone-800 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl text-stone-200 hover:bg-charcoal hover:text-brass-light font-medium">Home</a>
+            <a href="#about" class="mobile-link block px-4 py-3 rounded-xl text-stone-200 hover:bg-charcoal hover:text-brass-light font-medium">About Us</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-stone-200 hover:bg-charcoal hover:text-brass-light font-medium">Services</a>
+            <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl text-stone-200 hover:bg-charcoal hover:text-brass-light font-medium">Sites Done By Us</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-stone-200 hover:bg-charcoal hover:text-brass-light font-medium">Contact</a>
+            <div class="pt-3 border-t border-stone-800 flex flex-col sm:flex-row gap-3">
+                <a href="tel:+919967978531" class="flex-1 text-center py-3 px-4 rounded-xl bg-brass text-white font-semibold text-sm">
+                    <i class="fa-solid fa-phone mr-2"></i> 9967978531
+                </a>
+                <a href="tel:+917045620471" class="flex-1 text-center py-3 px-4 rounded-xl bg-charcoal border border-stone-700 text-white font-semibold text-sm">
+                    <i class="fa-solid fa-phone mr-2"></i> 7045620471
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 bg-espresso text-white overflow-hidden">
+        <!-- Architectural Background Image with Dark Luxury Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=80" 
+                onerror="this.src='https://placehold.co/1920x1080/1C1917/B48A4E?text=Luxury+Interior+Architecture'"
+                alt="Luxury Living Room Interior Design" 
+                class="w-full h-full object-cover object-center opacity-40"
+            >
+            <div class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/90 to-espresso/50"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+            <div class="max-w-3xl">
+                <!-- Service Location Badge -->
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-brass/40 text-brass-light text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-location-dot text-brass"></i>
+                    <span>Based in Mumbai &bull; Executing Projects All Over India</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-6">
+                    Transforming Spaces Across <span class="text-brass-light italic">Mumbai &amp; All Over India</span>
+                </h1>
+
+                <!-- Subheadline / Value Proposition -->
+                <p class="text-base sm:text-lg lg:text-xl text-stone-300 leading-relaxed mb-8 max-w-2xl">
+                    End-to-end luxury interior design and turnkey contracting by <strong class="text-white font-semibold">Kojaram Suthar</strong>. From architectural planning and bespoke woodwork to complete site execution—delivered on time with uncompromising craftsmanship.
+                </p>
+
+                <!-- Primary Call-to-Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                    <a href="#portfolio" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-brass hover:bg-brass-dark text-white font-semibold text-base shadow-xl transition-all duration-200">
+                        <span>View Sites Done By Us</span>
+                        <i class="fa-solid fa-arrow-right ml-2.5"></i>
+                    </a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-base transition-all duration-200">
+                        <span>Get a Free Consultation</span>
+                    </a>
+                </div>
+
+                <!-- Direct Quick-Call Bar -->
+                <div class="pt-6 border-t border-stone-700/80 flex flex-wrap items-center gap-6 text-sm">
+                    <span class="text-stone-400 uppercase tracking-wider text-xs font-semibold">Direct Desk:</span>
+                    <a href="tel:+919967978531" class="flex items-center text-white hover:text-brass-light font-semibold transition-colors">
+                        <span class="w-8 h-8 rounded-full bg-brass/20 text-brass-light flex items-center justify-center mr-2.5">
+                            <i class="fa-solid fa-phone text-xs"></i>
+                        </span>
+                        +91 9967978531
+                    </a>
+                    <a href="tel:+917045620471" class="flex items-center text-white hover:text-brass-light font-semibold transition-colors">
+                        <span class="w-8 h-8 rounded-full bg-brass/20 text-brass-light flex items-center justify-center mr-2.5">
+                            <i class="fa-solid fa-phone text-xs"></i>
+                        </span>
+                        +91 7045620471
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEY HIGHLIGHTS / STATS BAR ==================== -->
+    <section class="bg-charcoal text-white border-y border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center lg:text-left">
+                <div class="p-4 rounded-2xl bg-espresso/50 border border-stone-800/80">
+                    <div class="text-brass-light text-2xl mb-2"><i class="fa-solid fa-compass-drafting"></i></div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">100% Turnkey</h3>
+                    <p class="text-xs sm:text-sm text-stone-400 mt-1">Design to Final Handover</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-espresso/50 border border-stone-800/80">
+                    <div class="text-brass-light text-2xl mb-2"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Pan-India Reach</h3>
+                    <p class="text-xs sm:text-sm text-stone-400 mt-1">Hub in Mumbai, Active Nationwide</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-espresso/50 border border-stone-800/80">
+                    <div class="text-brass-light text-2xl mb-2"><i class="fa-solid fa-hammer"></i></div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Master Craft</h3>
+                    <p class="text-xs sm:text-sm text-stone-400 mt-1">Bespoke Furniture &amp; Finishes</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-espresso/50 border border-stone-800/80">
+                    <div class="text-brass-light text-2xl mb-2"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Timely Delivery</h3>
+                    <p class="text-xs sm:text-sm text-stone-400 mt-1">Transparent Cost &amp; Schedules</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Image Collage -->
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/FAF8F5?text=Bespoke+Interior+Craftsmanship'"
+                            alt="Modern Bespoke Interior Design" 
+                            class="w-full h-[380px] sm:h-[460px] object-cover"
+                        >
+                    </div>
+                    <!-- Floating Experience Card -->
+                    <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-espresso text-white p-6 rounded-2xl shadow-xl border border-stone-700 max-w-xs">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="w-10 h-10 rounded-xl bg-brass flex items-center justify-center text-white">
+                                <i class="fa-solid fa-award"></i>
+                            </span>
+                            <div>
+                                <p class="font-serif font-bold text-lg leading-tight">Kojaram Suthar</p>
+                                <p class="text-xs text-brass-light">Principal Designer &amp; Contractor</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-stone-300 leading-relaxed">
+                            Dedicated to turning bare shells into timeless residences, offices, and commercial landmarks across Mumbai and India.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:col-span-6">
+                    <span class="text-brass font-semibold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-3">
+                        About Our Practice
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-tight mb-6">
+                        Precision Contracting Meets Timeless Interior Design
+                    </h2>
+                    <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-5">
+                        At <strong class="text-espresso">Kojaram Suthar Interior Designer and Turnkey Contractor</strong>, we bridge the gap between visionary architectural concepts and flawless on-site execution. With our primary operations rooted in <strong class="text-espresso">Mumbai</strong> and mobile execution teams serving clients <strong class="text-espresso">all over India</strong>, we take complete ownership of your project.
+                    </p>
+                    <p class="text-stone-600 text-base leading-relaxed mb-8">
+                        Whether it is a luxury apartment in Mumbai, a sprawling villa, or a high-efficiency corporate workspace anywhere in India, our single-point turnkey model eliminates vendor delays, budget surprises, and quality compromises.
+                    </p>
+
+                    <!-- Key Checklist -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brass mt-1"></i>
+                            <span class="text-sm font-medium text-espresso">Single-Point Turnkey Responsibility</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brass mt-1"></i>
+                            <span class="text-sm font-medium text-espresso">In-House Skilled Carpentry &amp; Civil Teams</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brass mt-1"></i>
+                            <span class="text-sm font-medium text-espresso">Premium Branded Hardware &amp; Materials</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fa-solid fa-circle-check text-brass mt-1"></i>
+                            <span class="text-sm font-medium text-espresso">Pan-India Site Supervision &amp; Logistics</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-espresso hover:bg-charcoal text-white font-semibold text-sm transition-colors shadow-md">
+                        <span>Discuss Your Project With Us</span>
+                        <i class="fa-solid fa-arrow-right ml-2 text-brass-light"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 lg:py-28 bg-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brass font-semibold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-3">
+                    What We Do
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mb-4">
+                    Comprehensive Interior &amp; Turnkey Solutions
+                </h2>
+                <p class="text-stone-600 text-base sm:text-lg">
+                    From initial 3D spatial planning to final styling and handover, we handle every trade under one roof.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card 1 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Turnkey Interior Contracting</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Complete end-to-end execution where we manage materials, labor, timelines, and quality control—handing you the keys to a move-in-ready space.
+                    </p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Luxury Residential Interiors</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Tailored 1BHK, 2BHK, 3BHK, duplexes, penthouses, and private villas crafted around your family's lifestyle, comfort, and aesthetic taste.
+                    </p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Commercial &amp; Corporate Offices</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Modern offices, retail showrooms, clinics, and hospitality spaces engineered for productivity, brand prestige, and ergonomic flow.
+                    </p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Modular Kitchens &amp; Custom Woodwork</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Precision-crafted bespoke furniture, walk-in wardrobes, TV units, paneling, and ergonomic modular kitchens built with marine-grade ply and premium veneers.
+                    </p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">Civil, Flooring &amp; False Ceiling</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Structural modifications, Italian marble &amp; tile laying, designer POP/gypsum false ceilings, acoustic treatments, and luxury wall finishes.
+                    </p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-alabaster p-8 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/80 group">
+                    <div class="w-14 h-14 rounded-2xl bg-espresso text-brass-light flex items-center justify-center text-2xl mb-6 group-hover:bg-brass group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-cube"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-espresso mb-3">3D Visualization &amp; MEP Works</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Photorealistic 3D renders, detailed working drawings, concealed electrical wiring, HVAC ducting, smart lighting, and plumbing execution.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PORTFOLIO / "SITES DONE BY US" SECTION ==================== -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-alabaster">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header & Upload Action -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brass font-semibold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-3">
+                        Our Executed Projects
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso">
+                        Sites Done By Us
+                    </h2>
+                    <p class="text-stone-600 text-base mt-3 max-w-2xl">
+                        Explore our completed residential and commercial turnkey sites across Mumbai and India. You can also upload your own site photos directly below to showcase them live!
+                    </p>
+                </div>
+
+                <!-- Interactive "Add Your Site Photos" Button -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="toggle-upload-panel" class="inline-flex items-center px-5 py-3.5 rounded-xl bg-espresso hover:bg-charcoal text-white font-semibold text-sm shadow-md transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up mr-2 text-brass-light"></i>
+                        <span>Add Your Site Photos</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Interactive Site Photo Uploader (For Owner to Add Their Real Site Photos) -->
+            <div id="upload-panel" class="hidden mb-12 bg-sand border-2 border-dashed border-brass/60 rounded-3xl p-6 sm:p-8 shadow-inner">
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-espresso">Upload Your Completed Site Photos</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 mt-1">
+                            Select photos from your phone or computer to add them straight into the "Sites Done By Us" gallery below.
+                        </p>
+                    </div>
+                    <button id="close-upload-panel" class="p-2 text-stone-500 hover:text-espresso rounded-lg">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form id="site-photo-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Site Photo(s) *</label>
+                        <input type="file" id="site-image-input" accept="image/*" multiple required class="block w-full text-sm text-stone-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brass file:text-white hover:file:bg-brass-dark bg-white rounded-xl border border-stone-300 p-1.5 cursor-pointer">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Project Title *</label>
+                        <input type="text" id="site-title-input" placeholder="e.g., 3BHK Flat Interior, Andheri" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">Location &amp; Category</label>
+                        <select id="site-category-input" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                            <option value="residential">Residential Site</option>
+                            <option value="commercial">Commercial / Office Site</option>
+                            <option value="woodwork">Modular Kitchen &amp; Woodwork</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brass hover:bg-brass-dark text-white font-semibold text-sm shadow transition-colors">
+                            <i class="fa-solid fa-plus mr-1.5"></i> Add to Gallery
+                        </button>
+                    </div>
+                </form>
+                <div id="upload-feedback" class="hidden mt-3 text-sm font-medium text-emerald-700"></div>
+            </div>
+
+            <!-- Category Filter Buttons -->
+            <div class="flex flex-wrap gap-2.5 mb-10" id="portfolio-filters">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-espresso text-white shadow-sm transition-all">
+                    All Completed Sites
+                </button>
+                <button data-filter="residential" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-stone-200 transition-all">
+                    Residential Sites
+                </button>
+                <button data-filter="commercial" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-stone-200 transition-all">
+                    Commercial &amp; Offices
+                </button>
+                <button data-filter="woodwork" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-sand text-stone-700 hover:bg-stone-200 transition-all">
+                    Modular Kitchen &amp; Woodwork
+                </button>
+            </div>
+
+            <!-- Portfolio Gallery Grid -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Item 1 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="residential">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Luxury+3BHK+Mumbai'"
+                            alt="Luxury 3BHK Turnkey Residence in Mumbai" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Residential Turnkey
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> Mumbai, Maharashtra
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Luxury 3BHK Apartment Turnkey</h3>
+                        <p class="text-stone-600 text-sm">Complete living room paneling, Italian marble flooring, custom sofa, and ambient false ceiling execution.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="woodwork">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Modular+Kitchen+Execution'"
+                            alt="Contemporary Acrylic & Veneer Modular Kitchen" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Modular Kitchen
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> Western Suburbs, Mumbai
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Bespoke Modular Kitchen &amp; Island</h3>
+                        <p class="text-stone-600 text-sm">Soft-close tandem cabinetry, quartz countertop, built-in appliances, and under-cabinet profile lighting.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="commercial">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Corporate+Office+Turnkey'"
+                            alt="Executive Corporate Office Interior" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Commercial Office
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> BKC, Mumbai
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Executive Corporate Workspace</h3>
+                        <p class="text-stone-600 text-sm">Acoustic glass partitions, director cabin woodwork, ergonomic workstations, and linear LED ceiling design.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 4 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="residential">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Master+Bedroom+Suite'"
+                            alt="Master Bedroom Suite & Fluted Paneling" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Residential Bedroom
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> Thane &amp; Navi Mumbai
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Master Bedroom &amp; Fluted Headboard</h3>
+                        <p class="text-stone-600 text-sm">Upholstered king bed, wooden fluted wall cladding, warm cove lighting, and floor-to-ceiling sliding wardrobes.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 5 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="woodwork">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Custom+Wardrobe+Carpentry'"
+                            alt="Walk-in Wardrobe and Veneer Finishes" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Custom Woodwork
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> Pan-India Project
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Walk-In Wardrobe &amp; Vanity Unit</h3>
+                        <p class="text-stone-600 text-sm">Tinted glass shutters with sensor-activated internal LED strips and customized organizer drawers.</p>
+                    </div>
+                </div>
+
+                <!-- Project Item 6 -->
+                <div class="portfolio-item group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70" data-category="commercial">
+                    <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x600/292524/B48A4E?text=Villa+Turnkey+India'"
+                            alt="Luxury Villa Living & Dining Execution" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 backdrop-blur-sm text-brass-light text-xs font-semibold">
+                            Turnkey Villa
+                        </div>
+                        <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i> All Over India Execution
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso mb-2">Duplex Villa Complete Interior</h3>
+                        <p class="text-stone-600 text-sm">Double-height living room feature wall, staircase cladding, modular dining, and complete electrical automation.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & INQUIRY SECTION ==================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-espresso text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Left Contact Info -->
+                <div class="lg:col-span-5">
+                    <span class="text-brass-light font-semibold tracking-[0.2em] uppercase text-xs sm:text-sm block mb-3">
+                        Get In Touch
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
+                        Start Your Turnkey Project Today
+                    </h2>
+                    <p class="text-stone-300 text-base leading-relaxed mb-8">
+                        Looking for a reliable interior designer and turnkey contractor in Mumbai or anywhere in India? Call us directly or send your site details for a free consultation and estimate.
+                    </p>
+
+                    <!-- Contact Cards -->
+                    <div class="space-y-5">
+                        <!-- Phone Numbers -->
+                        <div class="p-5 rounded-2xl bg-charcoal border border-stone-800 flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-brass/20 text-brass-light flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold mb-1">Call / WhatsApp Direct</p>
+                                <div class="flex flex-col space-y-1">
+                                    <a href="tel:+919967978531" class="text-lg sm:text-xl font-bold text-white hover:text-brass-light transition-colors">
+                                        +91 9967978531
+                                    </a>
+                                    <a href="tel:+917045620471" class="text-lg sm:text-xl font-bold text-white hover:text-brass-light transition-colors">
+                                        +91 7045620471
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service Coverage -->
+                        <div class="p-5 rounded-2xl bg-charcoal border border-stone-800 flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-brass/20 text-brass-light flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-earth-asia"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-400 uppercase tracking-wider font-semibold mb-1">Service Areas</p>
+                                <p class="text-base font-bold text-white">Mainly in Mumbai &amp; Working All Over India</p>
+                                <p class="text-sm text-stone-400 mt-1">Mumbai, Navi Mumbai, Thane, Pune, Gujarat, Rajasthan, Delhi NCR &amp; Pan-India Turnkey Sites.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Inquiry Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-alabaster text-espresso rounded-3xl p-6 sm:p-10 shadow-2xl">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso mb-2">Request a Free Consultation</h3>
+                        <p class="text-stone-600 text-sm mb-6">Fill in your details below and Kojaram Suthar's team will reach out shortly.</p>
+
+                        <form id="inquiry-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Your Name *</label>
+                                    <input type="text" id="client-name" required placeholder="Enter your full name" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                                </div>
+                                <div>
+                                    <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Mobile Number *</label>
+                                    <input type="tel" id="client-phone" required placeholder="e.g., 98XXXXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="client-city" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Site City / Location *</label>
+                                    <input type="text" id="client-city" required placeholder="e.g., Andheri Mumbai, Pune, Surat..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                                </div>
+                                <div>
+                                    <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Project Type</label>
+                                    <select id="project-type" class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass">
+                                        <option value="Full Home Turnkey Interior">Full Home Turnkey Interior (1/2/3/4 BHK)</option>
+                                        <option value="Villa / Bungalow Interior">Villa / Bungalow Turnkey</option>
+                                        <option value="Commercial / Office Space">Commercial / Office Space</option>
+                                        <option value="Modular Kitchen & Furniture">Modular Kitchen &amp; Custom Furniture</option>
+                                        <option value="Renovation & Civil Work">Renovation &amp; Civil Work</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="client-message" class="block text-xs font-semibold uppercase tracking-wider text-stone-700 mb-2">Project Details / Area (Sq. Ft.)</label>
+                                <textarea id="client-message" rows="3" placeholder="Tell us about your property size, timeline, or design requirements..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-brass"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 py-4 px-6 rounded-xl bg-brass hover:bg-brass-dark text-white font-semibold text-base shadow-lg transition-all">
+                                    Send Inquiry
+                                </button>
+                                <button type="button" id="send-whatsapp-btn" class="py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-base shadow-lg transition-all flex items-center justify-center">
+                                    <i class="fa-brands fa-whatsapp text-xl mr-2"></i> Send via WhatsApp
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Confirmation Message Box -->
+                        <div id="form-success-msg" class="hidden mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                            <div class="flex items-center font-bold mb-1">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mr-2 text-base"></i>
+                                Thank you! Your project inquiry has been recorded.
+                            </div>
+                            <p>For immediate assistance, feel free to call Kojaram Suthar directly at <strong>9967978531</strong> or <strong>7045620471</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#12100E] text-stone-400 border-t border-stone-800/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-stone-800">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-white tracking-wide">KOJARAM SUTHAR</h3>
+                    <p class="text-xs tracking-[0.2em] text-brass-light uppercase mt-1">Interior Designer and Turnkey Contractor</p>
+                    <p class="text-sm text-stone-400 mt-3 max-w-md">
+                        Delivering bespoke residential and commercial interior spaces with complete turnkey execution across Mumbai and All Over India.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-8">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-stone-500 font-semibold mb-2">Contact Numbers</p>
+                        <p><a href="tel:+919967978531" class="text-white hover:text-brass-light font-semibold">+91 9967978531</a></p>
+                        <p><a href="tel:+917045620471" class="text-white hover:text-brass-light font-semibold">+91 7045620471</a></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-stone-500 font-semibold mb-2">Quick Navigation</p>
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <a href="#home" class="hover:text-white">Home</a>
+                            <a href="#about" class="hover:text-white">About</a>
+                            <a href="#services" class="hover:text-white">Services</a>
+                            <a href="#portfolio" class="hover:text-white">Sites Done By Us</a>
+                            <a href="#contact" class="hover:text-white">Contact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+                <p>&copy; <span id="current-year"></span> Kojaram Suthar Interior Designer &amp; Turnkey Contractor. All Rights Reserved.</p>
+                <p>Working All Over India &bull; Mainly in Mumbai</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP & CALL ACTION BUTTONS ==================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/919967978531?text=Hello%20Kojaram%20Suthar%2C%20I%20am%20interested%20in%20Interior%20Design%20%26%20Turnkey%20Contracting%20services." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:+919967978531" aria-label="Call Now" class="sm:hidden w-14 h-14 rounded-full bg-brass hover:bg-brass-dark text-white shadow-2xl flex items-center justify-center text-xl transition-transform hover:scale-110">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+    </div>
+
+    <!-- ==================== FULLSCREEN IMAGE LIGHTBOX MODAL ==================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <button aria-label="Close Preview" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-xl">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Project Preview" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="text-white font-serif text-xl mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set dynamic year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // Custom Logo Upload Handler (Click on the logo icon to upload your own image)
+            const customLogoUpload = document.getElementById('custom-logo-upload');
+            const customLogoImg = document.getElementById('custom-logo-img');
+            const defaultLogoSvg = document.getElementById('default-logo-svg');
+
+            if (customLogoUpload) {
+                customLogoUpload.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        customLogoImg.src = ev.target.result;
+                        customLogoImg.classList.remove('hidden');
+                        defaultLogoSvg.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Portfolio Category Filtering
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioGrid = document.getElementById('portfolio-grid');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset active button styles
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-espresso', 'text-white');
+                        b.classList.add('bg-sand', 'text-stone-700');
+                    });
+                    btn.classList.remove('bg-sand', 'text-stone-700');
+                    btn.classList.add('bg-espresso', 'text-white');
+
+                    const filterValue = btn.getAttribute('data-filter');
+                    const items = portfolioGrid.querySelectorAll('.portfolio-item');
+
+                    items.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 3. Interactive "Add Your Site Photos" Uploader
+            const toggleUploadBtn = document.getElementById('toggle-upload-panel');
+            const closeUploadBtn = document.getElementById('close-upload-panel');
+            const uploadPanel = document.getElementById('upload-panel');
+            const sitePhotoForm = document.getElementById('site-photo-form');
+            const uploadFeedback = document.getElementById('upload-feedback');
+
+            toggleUploadBtn.addEventListener('click', () => {
+                uploadPanel.classList.toggle('hidden');
+            });
+
+            closeUploadBtn.addEventListener('click', () => {
+                uploadPanel.classList.add('hidden');
+            });
+
+            sitePhotoForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fileInput = document.getElementById('site-image-input');
+                const titleInput = document.getElementById('site-title-input').value.trim();
+                const categoryInput = document.getElementById('site-category-input').value;
+
+                if (!fileInput.files || fileInput.files.length === 0) return;
+
+                const categoryLabels = {
+                    residential: 'Residential Site',
+                    commercial: 'Commercial Site',
+                    woodwork: 'Custom Woodwork'
+                };
+
+                Array.from(fileInput.files).forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const displayTitle = fileInput.files.length > 1 ? `${titleInput} (${index + 1})` : titleInput;
+                        const newCard = document.createElement('div');
+                        newCard.className = 'portfolio-item group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-2 border-brass/40';
+                        newCard.setAttribute('data-category', categoryInput);
+
+                        newCard.innerHTML = `
+                            <div class="relative h-72 overflow-hidden cursor-pointer" onclick="openLightbox(this)">
+                                <img src="${event.target.result}" alt="${displayTitle}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brass text-white text-xs font-semibold shadow">
+                                    ${categoryLabels[categoryInput] || 'Completed Site'}
+                                </div>
+                                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <span class="w-11 h-11 rounded-full bg-white text-espresso flex items-center justify-center shadow-lg">
+                                        <i class="fa-solid fa-expand"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center text-xs text-brass font-semibold uppercase tracking-wider mb-1">
+                                    <i class="fa-solid fa-check-circle mr-1.5"></i> Site Executed By Kojaram Suthar
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-espresso mb-2">${displayTitle}</h3>
+                                <p class="text-stone-600 text-sm">Completed turnkey interior and custom contracting site.</p>
+                            </div>
+                        `;
+
+                        // Prepend newly uploaded site photo to top of gallery
+                        portfolioGrid.prepend(newCard);
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                uploadFeedback.textContent = `Added ${fileInput.files.length} site photo(s) to the gallery below!`;
+                uploadFeedback.classList.remove('hidden');
+                sitePhotoForm.reset();
+
+                setTimeout(() => {
+                    uploadFeedback.classList.add('hidden');
+                }, 4000);
+            });
+
+            // 4. Inquiry Form Handling & Direct WhatsApp Integration
+            const inquiryForm = document.getElementById('inquiry-form');
+            const successMsg = document.getElementById('form-success-msg');
+            const sendWhatsappBtn = document.getElementById('send-whatsapp-btn');
+
+            inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                successMsg.classList.remove('hidden');
+                inquiryForm.reset();
+            });
+
+            sendWhatsappBtn.addEventListener('click', () => {
+                const name = document.getElementById('client-name').value.trim() || 'Prospective Client';
+                const phone = document.getElementById('client-phone').value.trim() || 'Not specified';
+                const city = document.getElementById('client-city').value.trim() || 'Mumbai / India';
+                const type = document.getElementById('project-type').value;
+                const msg = document.getElementById('client-message').value.trim() || 'Looking for interior design & turnkey contracting.';
+
+                const whatsappText = `Hello Kojaram Suthar,%0A*New Project Inquiry*%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Location:* ${encodeURIComponent(city)}%0A*Project Type:* ${encodeURIComponent(type)}%0A*Details:* ${encodeURIComponent(msg)}`;
+                window.open(`https://wa.me/919967978531?text=${whatsappText}`, '_blank');
+            });
+        });
+
+        // 5. Lightbox Preview Functions
+        function openLightbox(container) {
+            const img = container.querySelector('img');
+            const card = container.closest('.portfolio-item');
+            const title = card ? card.querySelector('h3').textContent : '';
+            
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').textContent = title;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
